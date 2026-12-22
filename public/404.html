@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="robots" content="noindex" />
+    <title>Przekierowanie — Tablica</title>
+    <script>
+      const currentPath = window.location.pathname;
+      const baseBoundary = currentPath.indexOf("/", 1);
+      const basePath = baseBoundary === -1 ? "" : currentPath.slice(0, baseBoundary);
+      const routePath = baseBoundary === -1 ? currentPath : currentPath.slice(baseBoundary);
+      const destination = new URL(`${basePath}/`, window.location.origin);
+      destination.searchParams.set("__ghpages_route", routePath || "/");
+      destination.searchParams.set("__ghpages_search", window.location.search);
+      destination.hash = window.location.hash;
+      window.location.replace(destination);
+    </script>
+  </head>
+  <body>
+    <p>Przekierowujemy do Tablicy…</p>
+  </body>
+</html>

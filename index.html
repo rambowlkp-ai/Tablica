@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#faf9f7" />
+    <meta
+      name="description"
+      content="Lokalne ogłoszenia w jednym miejscu. Kupuj, sprzedawaj i oferuj usługi w swojej okolicy."
+    />
+    <title>Tablica — ogłoszenia lokalne</title>
+    <script>
+      const redirectParams = new URLSearchParams(window.location.search);
+      const redirectRoute = redirectParams.get("__ghpages_route");
+      if (redirectRoute !== null) {
+        const basePath = window.location.pathname.replace(/\/$/, "");
+        const routePath = redirectRoute.startsWith("/") ? redirectRoute : `/${redirectRoute}`;
+        const search = redirectParams.get("__ghpages_search") || "";
+        window.history.replaceState(null, "", `${basePath}${routePath}${search}${window.location.hash}`);
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
